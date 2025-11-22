@@ -1,0 +1,70 @@
+{
+  "name": "Bus",
+  "type": "object",
+  "properties": {
+    "vehicle_id": {
+      "type": "string",
+      "description": "Unique vehicle identifier"
+    },
+    "route_number": {
+      "type": "string",
+      "description": "Current route being served"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Current GPS latitude"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Current GPS longitude"
+    },
+    "heading": {
+      "type": "number",
+      "description": "Direction of travel in degrees (0-360)"
+    },
+    "speed": {
+      "type": "number",
+      "description": "Current speed in km/h"
+    },
+    "next_stop_id": {
+      "type": "string",
+      "description": "ID of the next scheduled stop"
+    },
+    "estimated_arrival": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Estimated arrival time at next stop"
+    },
+    "delay_minutes": {
+      "type": "number",
+      "default": 0,
+      "description": "Delay in minutes (negative for early)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_service",
+        "out_of_service",
+        "delayed",
+        "breakdown"
+      ],
+      "default": "in_service"
+    },
+    "passenger_count": {
+      "type": "number",
+      "description": "Current estimated passenger count"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last GPS update timestamp"
+    }
+  },
+  "required": [
+    "vehicle_id",
+    "route_number",
+    "latitude",
+    "longitude",
+    "last_updated"
+  ]
+}

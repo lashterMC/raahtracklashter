@@ -1,0 +1,60 @@
+{
+  "name": "BusRoute",
+  "type": "object",
+  "properties": {
+    "route_number": {
+      "type": "string",
+      "description": "Route identifier (e.g., '15', 'A', 'Blue Line')"
+    },
+    "route_name": {
+      "type": "string",
+      "description": "Descriptive name of the route"
+    },
+    "color": {
+      "type": "string",
+      "description": "Hex color code for route display"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "inbound",
+        "outbound"
+      ],
+      "description": "Direction of travel"
+    },
+    "stops": {
+      "type": "array",
+      "description": "Array of stop IDs in order",
+      "items": {
+        "type": "string"
+      }
+    },
+    "frequency_minutes": {
+      "type": "number",
+      "description": "Average time between buses in minutes"
+    },
+    "operating_hours": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        }
+      }
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether route is currently operating"
+    }
+  },
+  "required": [
+    "route_number",
+    "route_name",
+    "color",
+    "direction",
+    "stops"
+  ]
+}

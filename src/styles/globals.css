@@ -1,0 +1,29 @@
+/* src/styles/globals.css */
+:root {
+  --transport-primary: #1e40af;
+  --transport-secondary: #10b981;
+  --transport-warning: #f59e0b;
+  --transport-danger: #ef4444;
+  --transport-surface: #ffffff;
+  --transport-background: #f8fafc;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--transport-background);
+  color: #1f2937;
+}
+
+.glass-effect {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.route-shadow {
+  box-shadow: 0 4px 20px rgba(30, 64, 175, 0.15);
+}
+
+.transport-gradient {
+  background: linear-gradient(135deg, var(--transport-primary), #3b82f6);
+}

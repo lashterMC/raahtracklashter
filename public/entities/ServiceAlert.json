@@ -1,0 +1,71 @@
+{
+  "name": "ServiceAlert",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Alert headline"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed alert message"
+    },
+    "alert_type": {
+      "type": "string",
+      "enum": [
+        "delay",
+        "detour",
+        "service_change",
+        "emergency",
+        "maintenance",
+        "weather"
+      ],
+      "description": "Type of service alert"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium"
+    },
+    "affected_routes": {
+      "type": "array",
+      "description": "Route numbers affected by this alert",
+      "items": {
+        "type": "string"
+      }
+    },
+    "affected_stops": {
+      "type": "array",
+      "description": "Stop IDs affected by this alert",
+      "items": {
+        "type": "string"
+      }
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the alert becomes active"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the alert expires"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether alert is currently active"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "alert_type",
+    "severity"
+  ]
+}
